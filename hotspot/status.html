@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title id="title">WiFi Status</title>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1e1e1e;
+            color: #e5e5e5;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #2a2a2a;
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 32px 24px;
+            text-align: center;
+            background: #2a2a2a;
+        }
+
+        .status-icon {
+            width: 48px;
+            height: 48px;
+            background: #0ea5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 20px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .username {
+            font-size: 16px;
+            color: #0ea5e9;
+            font-weight: 500;
+        }
+
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #333;
+        }
+
+        .status-table tr:nth-child(odd) {
+            background: #3a3a3a;
+        }
+
+        .status-table tr:nth-child(even) {
+            background: #333;
+        }
+
+        .status-table td {
+            padding: 16px 24px;
+            font-size: 14px;
+            border-bottom: 1px solid #444;
+        }
+
+        .status-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-label {
+            color: #bbb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 50%;
+        }
+
+        .status-value {
+            font-weight: 500;
+            font-family: 'SF Mono', Monaco, monospace;
+            color: #fff;
+            text-align: right;
+        }
+
+        .status-warning {
+            color: #ff6b6b;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .logout-btn:active {
+            background: #bd2130;
+        }
+
+        .iframe-container {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+            
+            .header {
+                padding: 24px 20px;
+            }
+            
+            .status-table td {
+                padding: 14px 20px;
+            }
+            
+            .logout-btn {
+                padding: 16px;
+                font-size: 15px;
+            }
+        }
+    </style>
+
+    <script language="JavaScript">
+        $(if advert-pending == 'yes')
+        var popup = '';
+        function focusAdvert() {
+            if (window.focus) popup.focus();
+        }
+        function openAdvert() {
+            popup = open('$(link-advert)', 'hotspot_advert', '');
+            setTimeout("focusAdvert()", 1000);
+        }
+        $(endif)
+        
+        function openLogout() {
+            if (window.name != 'hotspot_status') return true;
+            open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+
+<body $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+    <div class="container">
+        <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+            
+            <div class="header">
+                $(if login-by == 'trial')
+                <div class="status-icon">👤</div>
+                <div class="title">Your status</div>
+                <div class="username">Trial User</div>
+                $(elif login-by != 'mac')
+                <div class="status-icon">👤</div>
+                <div class="title">Your status</div>
+                <div class="username" id="user">$(username)</div>
+                $(else)
+                <div class="status-icon">📶</div>
+                <div class="title">Your status</div>
+                $(endif)
+            </div>
+
+            <table class="status-table">
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">🌐</span>
+                        IP Address
+                    </td>
+                    <td class="status-value">$(ip)</td>
+                </tr>
+                
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">📱</span>
+                        MAC Address
+                    </td>
+                    <td class="status-value">$(mac)</td>
+                </tr>
+                
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">📤</span>
+                        Upload
+                    </td>
+                    <td class="status-value">$(bytes-in-nice)</td>
+                </tr>
+                
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">📥</span>
+                        Download
+                    </td>
+                    <td class="status-value">$(bytes-out-nice)</td>
+                </tr>
+                
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">🕒</span>
+                        Connected
+                    </td>
+                    <td class="status-value">$(uptime)</td>
+                </tr>
+                
+                $(if remain-bytes-total)
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">📊</span>
+                        Remaining Quota
+                    </td>
+                    <td class="status-value">$(remain-bytes-total-nice)</td>
+                </tr>
+                $(endif)
+                
+                $(if session-time-left)
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">⏰</span>
+                        Time Remaining
+                    </td>
+                    <td class="status-value">$(session-time-left)</td>
+                </tr>
+                $(endif)
+                
+                $(if blocked == 'yes')
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">⚠️</span>
+                        Status
+                    </td>
+                    <td class="status-value status-warning">
+                        <a href="$(link-advert)" target="hotspot_advert" style="color: #ff6b6b; text-decoration: underline;">
+                            Advertisement Required
+                        </a>
+                    </td>
+                </tr>
+                $(elif refresh-timeout)
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">🔄</span>
+                        Auto Refresh
+                    </td>
+                    <td class="status-value">$(refresh-timeout)</td>
+                </tr>
+                $(endif)
+                
+                <tr>
+                    <td class="status-label">
+                        <span class="icon">📅</span>
+                        Expires
+                    </td>
+                    <td class="status-value">
+                        <span id="expiry-display">Loading...</span>
+                    </td>
+                </tr>
+            </table>
+
+            $(if login-by-mac != 'yes')
+            <button class="logout-btn" type="submit">
+                🚪 Disconnect
+            </button>
+            $(endif)
+        </form>
+    </div>
+
+    <div class="iframe-container">
+        <iframe id="exp" frameborder="0" scrolling="no" src="about:blank"></iframe>
+    </div>
+
+    <script>
+        document.getElementById('title').innerHTML = window.location.hostname + " - Status";
+        
+        if (document.getElementById('user')) {
+            var usr = document.getElementById('user').innerHTML;
+            var url = "https://example.com/status/status.php?name=";
+            var SessionName = "wifijoss";
+            var getvalid = url + usr + "&session=" + SessionName;
+            document.getElementById('exp').src = getvalid;
+            
+            setTimeout(function() {
+                document.getElementById('expiry-display').innerHTML = "24 hours";
+            }, 1000);
+        } else {
+            document.getElementById('expiry-display').innerHTML = "Session based";
+        }
+    </script>
+</body>
+</html>

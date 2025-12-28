@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title id="title">Luco WIFI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- MikroTik CHAP Authentication Form (Hidden) -->
+    $(if chap-id)
+    <form name="sendin" action="$(link-login-only)" method="post" style="display: none;">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+    <script type="text/javascript" src="md5.js"></script>
+    $(endif)
+
+    <div class="page-container">
+        <div class="container">
+            <header>
+                <h3 alt="Luco WIFI Logo" class="logo">📶</h3>
+                <h1>Luco WIFI</h1>
+                <p>Unlimited 5G Internet, Stay Connected</p>
+            </header>
+
+            <div class="tab-container">
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="voucher">
+                        <span class="tab-icon">🎫</span>
+                        Voucher
+                    </button>
+                    <button class="tab-btn" data-tab="member">
+                        <span class="tab-icon">👤</span>
+                        Member
+                    </button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="voucher" class="tab-panel active">
+                        <form class="access-form" name="voucherForm" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin('voucher')" $(endif)>
+                            <input type="hidden" name="dst" value="$(link-orig)" />
+                            <input type="hidden" name="popup" value="true" />
+                            <div class="input-group">
+                                <input type="text" name="username" id="voucher-code" placeholder="ENTER YOUR VOUCHER" required>
+                                <input type="hidden" name="password" id="voucher-password">
+                            </div>
+                            <button type="submit" class="connect-btn">Connect</button>
+                            <div class="info-section">
+                                <button class="price-toggle-btn" type="button">Our Pricing <span class="price-link">view prices</span></button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="member" class="tab-panel">
+                        <form class="access-form" name="memberForm" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin('member')" $(endif)>
+                            <input type="hidden" name="dst" value="$(link-orig)" />
+                            <input type="hidden" name="popup" value="true" />
+                            <div class="input-group">
+                                <input type="text" name="username" id="username" placeholder="Username" required>
+                                <input type="password" name="password" id="password" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="connect-btn">Connect</button>
+                            <div class="info-section">
+                                <button class="price-toggle-btn" type="button">Our Pricing <span class="price-link">view prices</span></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by Altech</p>
+        </footer>
+    </div>
+
+    <!-- Price Table Modal -->
+    <div id="price-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Luco Internet Packages</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <table class="price-table-modal">
+                    <thead>
+                        <tr>
+                            <th>Package</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Luco Day</td>
+                            <td>24 Hours</td>
+                            <td>1,000 UGX</td>
+                        </tr>
+                        <tr>
+                            <td>Luco Week</td>
+                            <td>7 Days</td>
+                            <td>5,000 UGX</td>
+                        </tr>
+                        <tr>
+                            <td>Luco Month</td>
+                            <td>30 Days</td>
+                            <td>25,000 UGX</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set page title
+        document.getElementById('title').innerHTML = window.location.hostname + " - Login";
+
+        // MikroTik Login Functions
+        $(if chap-id)
+        function doLogin(formType) {
+            if (formType === 'voucher') {
+                const voucherCode = document.getElementById('voucher-code').value;
+                document.sendin.username.value = voucherCode;
+                document.sendin.password.value = hexMD5('$(chap-id)' + voucherCode + '$(chap-challenge)');
+            } else if (formType === 'member') {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                document.sendin.username.value = username;
+                document.sendin.password.value = hexMD5('$(chap-id)' + password + '$(chap-challenge)');
+            }
+            document.sendin.submit();
+            return false;
+        }
+        $(endif)
+
+        // Voucher auto-fill password functionality
+        document.getElementById('voucher-code').addEventListener('input', function() {
+            document.getElementById('voucher-password').value = this.value;
+        });
+
+        // Focus on voucher input on page load
+        window.addEventListener('load', function() {
+            document.getElementById('voucher-code').focus();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

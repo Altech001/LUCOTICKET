@@ -1,0 +1,77 @@
+
+<html>
+<head>
+<title>mikrotik hotspot > error</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<style type="text/css">
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #1A1A1A;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.error-container {
+    background-color: #2A2A2A;
+    border: 1px solid #FF6B6B;
+    border-radius: 2px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.error-icon {
+    color: #FF6B6B;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.error-title {
+    color: #FF6B6B;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.error-message {
+    color: #D3D3D3;
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.login-link {
+    display: inline-block;
+    color: #D3D3D3;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 1px;
+    font-weight: 500;
+    transition: all 0.2s;
+            background: #0ea5e9;
+
+}
+
+.login-link:hover {
+    background: linear-gradient(135deg, #33C4F0, #A64BF4);
+    transform: translateY(-2px);
+}
+</style>
+</head>
+<body>
+<div class="error-container">
+    <div class="error-icon">⚠️</div>
+    <div class="error-title">Hotspot Error</div>
+    <div class="error-message">$(error)</div>
+    <a href="$(link-login)" class="login-link">🔄 Return to Login</a>
+</div>
+</body>
+</html>

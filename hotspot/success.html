@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title id="title">Connected Successfully</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1e1e1e;
+            color: #e5e5e5;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 380px;
+            background: #2a2a2a;
+            border-radius: 2px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 28px;
+            animation: success 0.6s ease-out;
+        }
+
+        @keyframes success {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 16px;
+        }
+
+        .username {
+            font-size: 18px;
+            color: #0ea5e9;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .connection-info {
+            background: #333;
+            border-radius: 1px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .connection-label {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 4px;
+        }
+
+        .hostname {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            font-family: 'SF Mono', Monaco, monospace;
+        }
+
+        .status-btn {
+            width: 100%;
+            background: #0ea5e9;
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 1px;
+        }
+
+        .status-btn:hover {
+            background: #0284c7;
+        }
+
+        .status-btn:active {
+            background: #0369a1;
+        }
+
+        .auto-redirect {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+            
+            .container {
+                padding: 32px 24px;
+            }
+            
+            .success-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 24px;
+            }
+            
+            .status-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+        }
+    </style>
+    $(if refresh-timeout)
+    <script>
+        setTimeout(function(){
+            location.href = './status';
+        }, 4000);
+    </script>
+    $(endif)
+</head>
+
+<body>
+    <div class="container">
+        <div class="success-icon">✓</div>
+        
+        <div class="title">Connected Successfully</div>
+        <div class="subtitle">Welcome to the network</div>
+        
+        $(if login-by == 'trial')
+        <div class="username">Trial User</div>
+        $(elif login-by != 'mac')
+        <div class="username" id="user">$(username)</div>
+        $(endif)
+        
+        <div class="connection-info">
+            <div class="connection-label">Connected to</div>
+            <div class="hostname" id="dname">WiFi Hotspot</div>
+        </div>
+        
+        <button class="status-btn" onclick="window.location='./status'">
+            Check Status
+        </button>
+        
+        $(if refresh-timeout)
+        <div class="auto-redirect">Redirecting to status in 4 seconds...</div>
+        $(endif)
+    </div>
+
+    <script>
+        document.getElementById('title').innerHTML = window.location.hostname + " - Success";
+        document.getElementById('dname').innerHTML = window.location.hostname;
+    </script>
+</body>
+</html>

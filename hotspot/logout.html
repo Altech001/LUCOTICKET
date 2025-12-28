@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title id="title">WiFi Logout</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1e1e1e;
+            color: #e5e5e5;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #2a2a2a;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 32px 24px;
+            text-align: center;
+            background: #2a2a2a;
+        }
+
+        .logout-icon {
+            width: 48px;
+            height: 48px;
+            background: #dc3545;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 20px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 8px;
+        }
+
+        .username {
+            font-size: 16px;
+            color: #0ea5e9;
+            font-weight: 500;
+        }
+
+        .stats-section {
+            background: #333;
+            padding: 24px;
+        }
+
+        .stats-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #3a3a3a;
+            border-radius: 1px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #bbb;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            font-family: 'SF Mono', Monaco, monospace;
+        }
+
+        .device-section {
+            background: #333;
+            border-top: 1px solid #444;
+        }
+
+        .device-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .device-table tr:nth-child(odd) {
+            background: #3a3a3a;
+        }
+
+        .device-table tr:nth-child(even) {
+            background: #333;
+        }
+
+        .device-table td {
+            padding: 16px 24px;
+            font-size: 14px;
+            border-bottom: 1px solid #444;
+        }
+
+        .device-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .device-label {
+            color: #bbb;
+            width: 50%;
+        }
+
+        .device-value {
+            font-weight: 500;
+            font-family: 'SF Mono', Monaco, monospace;
+            color: #fff;
+            text-align: right;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #0ea5e9;
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #0284c7;
+        }
+
+        .login-btn:active {
+            background: #0369a1;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+            
+            .header {
+                padding: 24px 20px;
+            }
+            
+            .stats-section {
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .device-table td {
+                padding: 14px 20px;
+            }
+            
+            .login-btn {
+                padding: 16px;
+                font-size: 15px;
+            }
+        }
+    </style>
+
+    <script language="JavaScript">
+        function openLogin() {
+            if (window.name != 'hotspot_logout') return true;
+            open('$(link-login)', '_blank', '');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logout-icon">👋</div>
+            <div class="title">Successfully Disconnected</div>
+            <div class="subtitle">Thanks for using our WiFi service</div>
+            <div class="username" id="user">$(username)</div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-title">Session Summary</div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Connected</div>
+                    <div class="stat-value">$(uptime)</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-label">Uploaded</div>
+                    <div class="stat-value">$(bytes-in-nice)</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-label">Downloaded</div>
+                    <div class="stat-value">$(bytes-out-nice)</div>
+                </div>
+                
+                $(if remain-bytes-total)
+                <div class="stat-item">
+                    <div class="stat-label">Data Left</div>
+                    <div class="stat-value">$(remain-bytes-total-nice)</div>
+                </div>
+                $(endif)
+            </div>
+
+            $(if session-time-left)
+            <div class="stat-item">
+                <div class="stat-label">Time Remaining</div>
+                <div class="stat-value">$(session-time-left)</div>
+            </div>
+            $(endif)
+        </div>
+
+        <div class="device-section">
+            <table class="device-table">
+                <tr>
+                    <td class="device-label">IP Address</td>
+                    <td class="device-value">$(ip)</td>
+                </tr>
+                
+                <tr>
+                    <td class="device-label">MAC Address</td>
+                    <td class="device-value">$(mac)</td>
+                </tr>
+            </table>
+        </div>
+
+        <form action="$(link-login)" name="login" onSubmit="return openLogin()">
+            <button class="login-btn" type="submit">Connect Again</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('title').innerHTML = window.location.hostname + " - Disconnected";
+    </script>
+</body>
+</html>
